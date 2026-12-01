@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>功能選單</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif;
+      background: #f8fafc;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar {
+      width: 100%;
+      min-height: 100%;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+      padding-left: 6px;
+      text-transform: uppercase;
+    }
+    .menu-button {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-button:hover {
+      background: #e0e7ff;
+      color: #4338ca;
+      transform: translateX(3px);
+    }
+    .menu-button.active {
+      background: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+    }
+    .menu-button .icon {
+      font-size: 18px;
+      width: 22px;
+      text-align: center;
+    }
+    .divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 10px 4px;
+    }
+    .note {
+      margin-top: auto;
+      font-size: 12px;
+      color: #94a3b8;
+      padding: 12px 6px 0;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="sidebar-title">功能選單</div>
+
+    <button class="menu-button active" data-url="home.html">
+      <span class="icon">🏠</span> 首頁總覽
+    </button>
+
+    <button class="menu-button" data-url="https://curated-bites-compass.lovable.app/auth">
+      <span class="icon">📊</span> 資料管理
+    </button>
+
+    <button class="menu-button" data-url="https://zh.wikipedia.org">
+      <span class="icon">🔍</span> 搜尋查詢
+    </button>
+
+    <button class="menu-button" data-url="https://notebook.google.com/notebook/ee05cd36-7fae-4cc5-b685-53b095a47112/preview" data-newtab="true">
+      <span class="icon">📝</span> 成績查詢
+    </button>
+
+    <div class="divider"></div>
+
+    <button class="menu-button" data-url="https://curated-bites-compass.lovable.app">
+      <span class="icon">🌐</span> 食刻
+    </button>
+
+    <button class="menu-button" data-url="https://crazydog.lovable.app/">
+      <span class="icon">🌐</span> 棒球
+    </button>
+    
+    <p class="note">點選上方按鈕，右邊內容區會自動切換。<br>「成績查詢」會另外開啟新分頁。</p>
+  </nav>
+
+  <script>
+    const buttons = document.querySelectorAll(".menu-button");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", function () {
+        buttons.forEach(item => item.classList.remove("active"));
+        this.classList.add("active");
+
+        const targetUrl = this.getAttribute("data-url");
+        const openNewTab = this.getAttribute("data-newtab") === "true";
+
+        if (targetUrl) {
+          setTimeout(() => {
+            if (openNewTab) {
+              window.open(targetUrl, "_blank");
+            } else {
+              window.open(targetUrl, "rf");
+            }
+          }, 120);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

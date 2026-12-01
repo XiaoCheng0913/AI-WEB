@@ -1,0 +1,10 @@
+https://github.com/XiaoCheng0913/AI-WEB.git
+
+git config --global user.email "B11313029@gmail.com"
+git config --global user.name "B11313029"
+git init
+git add .
+git commit -m "上傳 AIWeb"
+git branch -M main
+git remote add origin https://github.com/XiaoCheng0913/AI-WEB.git
+git push -u origin main
